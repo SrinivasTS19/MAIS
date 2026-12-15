@@ -1,0 +1,24 @@
+name: shikshana-sqlite
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/shikshana.sqlite3
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env.docker}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    volumes:
+      - ./data:/data
+    ports:
+      - "${APP_PORT:-5002}:5000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | SHIKSHANA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-screen">
+    <aside class="login-side">
+      <div class="brand-mark">S</div>
+      <h2>SHIKSHANA</h2>
+      <p>Exams, courses, timetable and feedback in one place for students, lecturers and university staff.</p>
+    </aside>
+    <section class="login-card">
+      <h1>Welcome to SHIKSHANA</h1>
+      <p class="muted">Choose the account type and faculty assigned to your account. Admins must choose Administrative Staff and Central Administration.</p>
+      <form id="loginForm">
+        <label for="role">I am signing in as</label>
+        <select id="role" required>
+          <option value="STUDENT">Student</option>
+          <option value="LECTURER">Lecturer</option>
+          <option value="FACULTY_MEMBER">Faculty Member</option>
+          <option value="ADMINISTRATIVE_STAFF">Administrative Staff</option>
+        </select>
+        <label for="faculty">Faculty / department</label>
+        <select id="faculty" required>
+          <option value="Informatics">Informatics</option>
+          <option value="Mechanics">Mechanics</option>
+          <option value="Economics">Economics</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Administration">Central Administration</option>
+        </select>
+        <label for="loginId">Login ID or e-mail address</label>
+        <input id="loginId" type="text" placeholder="e.g. IN26-001 or alex.student@example.edu" required autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <p id="loginError" class="form-error hidden" role="alert"></p>
+        <button class="primary full" id="loginBtn" type="submit">Sign in →</button>
+      </form>
+      <p style="text-align:center;margin:14px 0 0"><button class="link-button" id="forgotPasswordBtn" type="button">Forgot password?</button></p>
+      <p class="tiny">Coursework prototype. Demo accounts and their password are listed in README_POSTGRESQL.md.</p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

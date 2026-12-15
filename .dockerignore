@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+!.env.docker.example
+.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+backend/tests
+new_student_logins_*.csv
+DEMO_CREDENTIALS.txt
