@@ -1,17 +1,15 @@
-name: shikshana-sqlite
-
 services:
   app:
     build: .
     restart: unless-stopped
     environment:
       DATABASE_PATH: /data/shikshana.sqlite3
-      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env.docker}
-      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in Coolify environment}
+      COOKIE_SECURE: ${COOKIE_SECURE:-1}
     volumes:
-      - ./data:/data
-    ports:
-      - "${APP_PORT:-5002}:5000"
+      - shikshana_data:/data
+    expose:
+      - "5000"
     healthcheck:
       test:
         - CMD
@@ -22,3 +20,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 45s
+
+volumes:
+  shikshana_data:

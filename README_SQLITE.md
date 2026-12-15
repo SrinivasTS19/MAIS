@@ -20,19 +20,19 @@ The database contains accounts from both PostgreSQL sources. Role defaults are `
 
 ## Run with Docker Compose (Windows PowerShell)
 
-Docker builds a Debian-based Python image, mounts the same SQLite database at `/data`, and exposes the app on port 5002.
+Docker builds a Debian-based Python image, mounts the project SQLite database at `/data`, and exposes the app on port 5002. The database is excluded from the image build context.
 
 ```powershell
 if (!(Test-Path .env.docker)) { Copy-Item .env.docker.example .env.docker }
 $env:SECRET_KEY = py -c "import secrets; print(secrets.token_hex(32))"
 (Get-Content .env.docker) -replace '^SECRET_KEY=.*$', "SECRET_KEY=$env:SECRET_KEY" | Set-Content .env.docker
-docker compose --env-file .env.docker up --build -d
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml up --build -d
 ```
 
 Open **http://127.0.0.1:5002**. Stop the service with:
 
 ```powershell
-docker compose --env-file .env.docker down
+docker compose --env-file .env.docker -f compose.yaml -f compose.local.yaml down
 ```
 
 The SQLite file stays in `data\shikshana.sqlite3`; stopping the container does not delete it. Do not remove that file unless you have another backup.
@@ -50,3 +50,5 @@ The app's exam registration rules are enforced in the SQLite repository and by t
 ## Security notes
 
 Passwords are stored as hashes. The database and `DEMO_CREDENTIALS.txt` contain account information and must be kept private. Set a unique `SECRET_KEY`; set `COOKIE_SECURE=1` when serving over HTTPS. This is a coursework application, not a production-hardened service.
+
+For Coolify deployment and database persistence instructions, see [README_COOLIFY.md](./README_COOLIFY.md).

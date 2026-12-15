@@ -27,14 +27,14 @@ shikshana/
 ```
 
 ## How to run
-Follow [README_SQLITE.md](./README_SQLITE.md) to run locally at http://127.0.0.1:5000 or with Docker Compose at http://127.0.0.1:5002.
+Follow [README_SQLITE.md](./README_SQLITE.md) to run locally at http://127.0.0.1:5000 or with Docker Compose at http://127.0.0.1:5002. For Coolify, follow [README_COOLIFY.md](./README_COOLIFY.md).
 The Debian-based container uses the same SQLite file as the local installation; PostgreSQL is not used by this copy.
 
 ## How to change things
 - Edit one page: change its `.html` file and its script in `js/pages/`.
 - Add a tab: copy any page (e.g. `courses.html` + `js/pages/courses.js`), rename both, and add one line to the `NAV` list in `js/core.js`.
 - Colours and layout: `css/style.css` (colours are variables at the top).
-- The shipped SQLite database is in `data/shikshana.sqlite3`.
+- The local SQLite database is in `data/shikshana.sqlite3`; it is excluded from Docker images and source control.
 
 ## New pages
 - **Timetable** – weekly Monday–Friday grid, today's classes, course filter. Staff roles can add and remove classes (a time slot holds one class).

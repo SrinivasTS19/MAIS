@@ -7,5 +7,6 @@
 **/*.py[cod]
 **/.pytest_cache
 backend/tests
+data/
 new_student_logins_*.csv
 DEMO_CREDENTIALS.txt

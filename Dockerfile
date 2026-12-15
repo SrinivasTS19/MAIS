@@ -16,7 +16,6 @@ COPY --chown=app:app backend/ ./backend/
 COPY --chown=app:app css/ ./css/
 COPY --chown=app:app js/ ./js/
 COPY --chown=app:app *.html ./
-COPY --chown=app:app data/shikshana.sqlite3 /data/shikshana.sqlite3
 
 USER app
 

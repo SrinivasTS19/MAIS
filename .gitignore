@@ -1,3 +1,13 @@
 .env
-.env.docker
+.env.*
+!.env.example
+!.env.docker.example
+!.env.coolify.example
+data/*.sqlite*
+data/*.db
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+new_student_logins_*.csv
+DEMO_CREDENTIALS.txt
 !.env.example

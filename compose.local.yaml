@@ -1,0 +1,8 @@
+name: shikshana-sqlite
+
+services:
+  app:
+    volumes:
+      - ./data:/data
+    ports:
+      - "${APP_PORT:-5002}:5000"
