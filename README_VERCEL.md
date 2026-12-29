@@ -6,7 +6,7 @@ This project is configured for **Vercel** as a Python/Flask serverless deploymen
 
 - `requirements.txt` at the project root tells Vercel to install Flask and `python-dotenv`.
 - `api/index.py` exposes the Flask WSGI app (`app`) for Vercel's Python runtime.
-- `vercel.json` bundles `backend/`, `data/shikshana.sqlite3`, `*.html`, `css/`, and `js/` into the function and routes traffic to `api/index.py`.
+- `vercel.json` sets `"framework": "flask"` and bundles `backend/`, `data/shikshana.sqlite3`, `*.html`, `css/`, and `js/` into `api/index.py`. Vercel's Flask preset routes all paths directly to Flask without manual `rewrites` (which can otherwise overwrite `PATH_INFO` with `/api/index.py`).
 - Because Vercel's deployment filesystem is read-only outside `/tmp`, when `VERCEL` is set in the environment the app automatically copies `data/shikshana.sqlite3` to `/tmp/shikshana.sqlite3` on cold start.
 - `.vercelignore` excludes local `.env` files, backup SQLite files (`data/*.before_*.sqlite3`), tests, and caches from uploads.
 
