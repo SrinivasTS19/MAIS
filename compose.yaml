@@ -3,7 +3,7 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      DATABASE_PATH: /data/shikshana.sqlite3
+      DATABASE_PATH: data/shikshana.sqlite3
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in Coolify environment}
       COOKIE_SECURE: ${COOKIE_SECURE:-1}
     volumes:
