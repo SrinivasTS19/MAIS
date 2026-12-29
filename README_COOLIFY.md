@@ -6,9 +6,11 @@ PostgreSQL.
 
 ## Configure Coolify
 
-1. Push this project folder to a **private** Git repository. The local database,
-   environment files and demo credential list are excluded from the Docker
-   build context; do not add them to Git.
+1. Push this project folder to a **private** Git repository. The synthetic
+   evaluation database at `data/shikshana.sqlite3` must be included in the
+   repository because it is the image's first-start seed. Keep access to the
+   repository restricted; `.gitignore` excludes backups, `.env` files, and
+   `DEMO_CREDENTIALS.txt`.
 2. In Coolify, create a Docker Compose application from that repository.
    Select this folder as the base directory and `compose.yaml` as the Compose
    file.
@@ -27,19 +29,15 @@ PostgreSQL.
 ## Persistent database
 
 Compose creates the named volume `shikshana_data` and mounts it at `/data`.
-Redeploying the app preserves this volume. The image intentionally does **not**
-contain the local SQLite database or student records.
+On first start, the container copies the bundled `data/shikshana.sqlite3` into
+that volume and runs database migrations. A volume containing only an empty
+schema is also initialized from the bundled sample. Any database with
+application records is preserved across redeploys; the bundled seed is not
+copied over it.
 
-On first start, the app creates an empty database schema. An empty database has
-no users or course records, so existing accounts cannot log in until the
-database is restored. Transfer `data/shikshana.sqlite3` to the server through a
-private channel, then place it at `/data/shikshana.sqlite3` in the persistent
-volume **before opening the app to users**. If the service has already started,
-stop it before replacing the SQLite file, then start it again so the safe
-startup migrations can run.
-
-Keep database backups private. Do not put the database, WAL files, backups,
-`.env` files, or `DEMO_CREDENTIALS.txt` in a public repository or image.
+The database contains evaluation accounts and academic records. Keep the
+repository, deployment, and database backups private. Do not add `.env` files
+or `DEMO_CREDENTIALS.txt` to the image or repository.
 
 ## Local Docker testing
 

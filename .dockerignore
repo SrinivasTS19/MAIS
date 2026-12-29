@@ -7,6 +7,7 @@
 **/*.py[cod]
 **/.pytest_cache
 backend/tests
-data/
+data/*
+!data/shikshana.sqlite3
 new_student_logins_*.csv
 DEMO_CREDENTIALS.txt

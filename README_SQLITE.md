@@ -20,7 +20,7 @@ The database contains accounts from both PostgreSQL sources. Role defaults are `
 
 ## Run with Docker Compose (Windows PowerShell)
 
-Docker builds a Debian-based Python image, mounts the project SQLite database at `/data`, and exposes the app on port 5002. The database is excluded from the image build context.
+Docker builds a Debian-based Python image and exposes the app on port 5002. The default image includes the sample SQLite database as a first-start seed. The local Compose overlay mounts the project database at `/data`.
 
 ```powershell
 if (!(Test-Path .env.docker)) { Copy-Item .env.docker.example .env.docker }

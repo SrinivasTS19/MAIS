@@ -34,7 +34,7 @@ The Debian-based container uses the same SQLite file as the local installation; 
 - Edit one page: change its `.html` file and its script in `js/pages/`.
 - Add a tab: copy any page (e.g. `courses.html` + `js/pages/courses.js`), rename both, and add one line to the `NAV` list in `js/core.js`.
 - Colours and layout: `css/style.css` (colours are variables at the top).
-- The local SQLite database is in `data/shikshana.sqlite3`; it is excluded from Docker images and source control.
+- The SQLite database is in `data/shikshana.sqlite3`; it is bundled into the Docker image as a private evaluation seed and copied to persistent storage on first start.
 
 ## New pages
 - **Timetable** – weekly Monday–Friday grid, today's classes, course filter. Staff roles can add and remove classes (a time slot holds one class).
