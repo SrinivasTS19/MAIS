@@ -23,7 +23,7 @@ For a production deployment:
 vercel --prod
 ```
 
-You can also connect the repository directly in the Vercel dashboard (Framework Preset: **Flask** / root directory `./`). No build command or required environment variables are needed.
+You can also connect the repository directly in the Vercel dashboard (Application / Framework Preset: **Flask**, root directory `./` — do **not** pick **Services**, since this is a single Flask app). No build command or required environment variables are needed.
 
 ## Optional environment variables
 

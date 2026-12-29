@@ -9,7 +9,7 @@ From this project folder:
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r backend\requirements.txt
+pip install -r requirements-dev.txt
 py backend\init_db.py
 py backend\app.py
 ```
