@@ -4,10 +4,12 @@ Run from the project folder:   py backend/app.py
 Then open http://127.0.0.1:5000  (Flask serves the web pages and the API from the same address).
 """
 import logging
+import os
 import pathlib
+import shutil
+import sqlite3
 
 from flask import Flask, abort, jsonify, request, send_from_directory
-import sqlite3
 from werkzeug.exceptions import HTTPException
 
 from config import Config
@@ -17,6 +19,32 @@ FRONTEND_DIR = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC_DIRS = {"css", "js"}          # only these folders and top-level .html files are served; backend/ never is
 
 
+def prepare_runtime_database(seed_path, database_path):
+    """Copy the bundled synthetic demo DB to a writable path (e.g. /tmp on Vercel) when missing or empty."""
+    seed_path = pathlib.Path(seed_path)
+    database_path = pathlib.Path(database_path)
+    if database_path.resolve() == seed_path.resolve():
+        return False
+    if database_path.exists() and database_path.stat().st_size > 0:
+        return False
+    if not seed_path.is_file() or seed_path.stat().st_size == 0:
+        raise RuntimeError(f"Bundled demo database is missing: {seed_path}")
+
+    database_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = database_path.with_name(f"{database_path.name}.{os.getpid()}.tmp")
+    try:
+        shutil.copyfile(seed_path, tmp_path)
+        os.replace(tmp_path, database_path)
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink()
+    for suffix in ("-wal", "-shm"):
+        sidecar = pathlib.Path(f"{database_path}{suffix}")
+        if sidecar.exists():
+            sidecar.unlink()
+    return True
+
+
 def create_app(repo=None, config=None):
     app = Flask(__name__, static_folder=None)
     app.config.from_object(Config)
@@ -24,6 +52,10 @@ def create_app(repo=None, config=None):
         app.config.update(config)
 
     if repo is None:
+        if app.config.get("SEED_DATABASE_ON_START") and app.config.get("SEED_DATABASE_PATH"):
+            prepare_runtime_database(
+                app.config["SEED_DATABASE_PATH"], app.config["DATABASE_PATH"]
+            )
         from repository import SQLiteRepo
         repo = SQLiteRepo(app.config["DATABASE_PATH"])
         try:
